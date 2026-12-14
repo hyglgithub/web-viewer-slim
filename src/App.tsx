@@ -217,7 +217,12 @@ export default function App() {
       style.setAttribute('data-fv-search', '1')
       style.textContent = [
         '.flyfish-search-match{padding:0 2px;border-radius:4px;background:rgba(255,214,102,.72);color:inherit;box-shadow:0 0 0 1px rgba(185,128,0,.14)}',
-        '.flyfish-search-match--active{background:rgba(47,191,122,.82);box-shadow:0 0 0 2px rgba(30,132,83,.24)}'
+        '.flyfish-search-match--active{background:rgba(47,191,122,.82);box-shadow:0 0 0 2px rgba(30,132,83,.24)}',
+        // core injects `.file-viewer-web-shell *{box-sizing:border-box}` into the
+        // shadow root, overriding pdf.js's content-box rule for `.pdfViewer *`.
+        // The 9px page border then makes the text layer 18px taller than the
+        // page, shifting highlight/caret boxes and breaking scroll-to-match.
+        '.file-viewer-web-shell .pdfViewer,.file-viewer-web-shell .pdfViewer *,.file-viewer-web-shell .pdfViewer ::before,.file-viewer-web-shell .pdfViewer ::after{box-sizing:content-box}'
       ].join('')
       shadow.appendChild(style)
     }
