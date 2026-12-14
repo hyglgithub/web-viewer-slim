@@ -1,0 +1,6 @@
+File Viewer Slim - 文本预览测试
+
+这是一个纯本地文本文件，用来验证文本 renderer。
+- 不会上传到服务器
+- 支持 Markdown、JSON、代码等高亮
+- 支持中文内容
