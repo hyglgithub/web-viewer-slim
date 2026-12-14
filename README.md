@@ -76,3 +76,9 @@ docs/            README 截图
 - 本地打开的文件只在当前浏览器中读取和渲染，不会上传
 - 「最近打开」使用 IndexedDB 保存在本机浏览器内，可逐条移除或一键清空
 - 「粘贴链接」会直接从填写的地址拉取文件，请确保链接可跨域访问
+
+## 开源协议
+
+本项目自身代码基于 [MIT License](LICENSE) 开源。
+
+文档渲染使用了 [`@file-viewer/react`](https://www.npmjs.com/package/@file-viewer/react) 等 Apache-2.0 开源组件，相关声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
